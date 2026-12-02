@@ -1,0 +1,26 @@
+# Godot editor binary (335 MB, over GitHub's 100 MB limit).
+# Install Godot 4.7.2 locally at tools/godot/bin/Godot.app, or set GODOT=/path/to/Godot.
+tools/godot/bin/
+
+# Godot import cache
+game/.godot/
+
+# Gradle / Android build output
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys
+*.jks
+*.keystore
+
+# macOS
+.DS_Store

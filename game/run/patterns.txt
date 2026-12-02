@@ -1,0 +1,214 @@
+# Comet Couriers obstacle patterns (docs/MASTER_GAME_PLAN.md §5.3)
+#
+# "= name minRush maxRush weight tags"  then rows in the order the player meets them, lanes L C R.
+#   .  free        J  hop fence (jump)      R  duck bar (roll)      E  either gate (jump or roll)
+#   P  parked pod  /  ramp onto the pod in the next row             M  oncoming pod
+#   X  cargo stack (change lane)            K / H / Z  world hazard: low (jump) / high (roll) / blocker
+#   B  boost pad (free)
+# Every pattern is also used mirrored. tests/validate.gd proves each one is solvable at every Rush tier it allows.
+
+# ---------------------------------------------------------------- basics
+= hop_c 1 4 4 basic
+. J .
+= hop_side 1 4 3 basic
+J . .
+= duck_c 1 4 4 basic
+. R .
+= duck_side 1 4 3 basic
+R . .
+= either_c 1 5 3 basic
+. E .
+= stack_c 1 4 3 basic
+. X .
+= stack_side 1 4 2 basic
+X . .
+= hop_wall 1 7 3 wall
+J J J
+= duck_wall 1 7 3 wall
+R R R
+= either_wall 1 6 2 wall
+E E E
+= gap_center 1 6 3 basic
+X . X
+= gap_side 2 7 3 basic
+X X .
+= hop_pair 1 5 2 basic
+J . J
+= duck_pair 1 5 2 basic
+R . R
+= mixed_hd 2 7 3 combo
+J X R
+= mixed_dh 2 7 3 combo
+R . J
+= mixed_xe 2 7 2 combo
+X E .
+
+# ---------------------------------------------------------------- two-step combos
+= hop_then_duck 2 6 3 combo
+. J .
+. . .
+. R .
+= duck_then_hop 2 6 3 combo
+R . .
+. . .
+J . .
+= side_step 2 7 3 weave
+X . .
+. . .
+. . X
+= wall_then_gap 3 8 3 combo
+J J J
+. . .
+X . X
+= gap_then_wall 3 8 3 combo
+X X .
+. . .
+R R R
+= tight_hop_duck 4 10 3 combo
+. J .
+. R .
+= tight_duck_hop 4 10 3 combo
+R . X
+J . X
+= chain_three 5 10 3 combo
+. J .
+. R .
+. J .
+= chain_walls 6 10 2 combo
+J J J
+R R R
+E E E
+
+# ---------------------------------------------------------------- pods and corridors
+= corridor_c 1 6 3 pods
+P . P
+P . P
+= corridor_c_hop 2 8 3 pods
+P . P
+P J P
+P . P
+= corridor_c_duck 2 8 3 pods
+P . P
+P R P
+P . P
+= pod_side 1 6 2 pods
+P . .
+P . .
+P . .
+= pod_side_hop 2 8 3 pods
+P . .
+P J .
+P . J
+= twin_pods 2 8 2 pods
+P P .
+P P .
+= pods_swap 3 9 3 pods
+P . .
+P . .
+. . P
+. . P
+= corridor_exit 4 10 3 pods
+/ . P
+P . P
+P X P
+. . P
+
+# ---------------------------------------------------------------- rooftops (ramps)
+= ramp_side 2 9 3 rooftop
+/ . .
+P . .
+P . .
+P . .
+= ramp_c 2 9 3 rooftop
+. / .
+. P .
+. P .
+= ramp_choice 3 10 3 rooftop
+/ X .
+P X .
+P . J
+P . .
+= roof_bridge 4 10 3 rooftop
+/ . P
+P . P
+P X P
+P . P
+= roof_long 4 10 2 rooftop
+/ X .
+P X .
+P . R
+P . X
+. . .
+= roof_hop 5 10 2 rooftop
+. / X
+P P X
+P P .
+P . .
+
+# ---------------------------------------------------------------- oncoming pods
+= oncoming_side 3 10 3 moving
+M . .
+M . .
+= oncoming_c 3 10 3 moving
+. M .
+. M .
+= oncoming_pair 5 10 2 moving
+M . M
+M . M
+= oncoming_corridor 6 10 2 moving
+P M .
+P M .
+P . .
+= oncoming_hop 6 10 2 moving
+M J .
+M . .
+
+# ---------------------------------------------------------------- weaves and gauntlets
+= zigzag 5 10 3 weave
+. X X
+. . .
+X X .
+. . .
+. X X
+= weave_tight 7 10 2 weave
+X . .
+. . X
+X . .
+= gauntlet_a 5 10 2 gauntlet
+P . X
+P J .
+P . R
+= gauntlet_b 6 10 2 gauntlet
+X . P
+. R P
+J . P
+. . X
+= gauntlet_c 7 10 2 gauntlet
+. X R
+J X .
+. . X
+R . .
+
+# ---------------------------------------------------------------- world hazards (look and timing differ per world)
+= hz_low_c 2 10 3 hazard
+. K .
+= hz_low_pair 3 10 2 hazard
+K . K
+= hz_high_c 2 10 3 hazard
+. H .
+= hz_high_wall 4 10 2 hazard
+H H H
+= hz_block 3 10 2 hazard
+Z . .
+= hz_block_c 3 10 2 hazard
+. Z .
+= hz_mix 5 10 2 hazard
+K Z H
+= hz_corridor 4 10 2 hazard
+P K P
+P . P
+P H P
+
+# ---------------------------------------------------------------- bonus
+= boost_c 1 10 1 bonus
+. B .
